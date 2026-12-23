@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — ViperAuth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="bg-orb bg-orb--1"></div>
+  <div class="bg-orb bg-orb--2"></div>
+  <div id="toast-container" class="toast-container"></div>
+
+  <div class="page-shell">
+    <header class="topbar">
+      <a href="/dashboard.html" class="brand">
+        <span class="brand__logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <span>ViperAuth</span>
+        <span class="brand__badge">Protected Session</span>
+      </a>
+
+      <div class="topbar__actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle color theme">
+          <span data-theme-icon>☀️</span>
+          <span data-theme-label>Light Mode</span>
+        </button>
+        <button id="logout-btn" type="button" class="btn btn--danger btn--sm">
+          <span class="spinner" aria-hidden="true"></span>
+          <span data-btn-text>Logout</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="dashboard-main">
+      <!-- Welcome Hero -->
+      <section class="dash-hero">
+        <div class="dash-hero__user">
+          <div id="user-avatar" class="avatar-badge">VA</div>
+          <div>
+            <span class="status-pill" id="user-status-pill">● Active Account</span>
+            <h1 style="margin: 8px 0 4px; font-family: var(--font-display); font-size: clamp(1.35rem, 2.8vw, 1.9rem);">
+              Welcome, <span id="welcome-name">Loading...</span>
+            </h1>
+            <p style="margin: 0; color: var(--text-secondary); font-size: 0.92rem;">
+              Signed in as <strong id="welcome-username">@...</strong> · Member since <span id="welcome-joined">—</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div class="dash-grid">
+        <!-- Profile Overview Card -->
+        <section class="dash-panel dash-panel--profile">
+          <h2 class="panel-title">User Profile</h2>
+          <p class="panel-subtitle">Verified account details stored in your directory</p>
+
+          <div class="info-list">
+            <div class="info-item">
+              <span class="info-item__label">Full Name</span>
+              <span class="info-item__value" id="info-full-name">—</span>
+            </div>
+            <div class="info-item">
+              <span class="info-item__label">Username</span>
+              <span class="info-item__value" id="info-username">—</span>
+            </div>
+            <div class="info-item">
+              <span class="info-item__label">Email</span>
+              <span class="info-item__value" id="info-email">—</span>
+            </div>
+            <div class="info-item">
+              <span class="info-item__label">Mobile</span>
+              <span class="info-item__value" id="info-mobile">—</span>
+            </div>
+            <div class="info-item">
+              <span class="info-item__label">Gender</span>
+              <span class="info-item__value" id="info-gender">—</span>
+            </div>
+            <div class="info-item">
+              <span class="info-item__label">Created At</span>
+              <span class="info-item__value" id="info-created">—</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Profile Settings Card -->
+        <section class="dash-panel dash-panel--settings">
+          <h2 class="panel-title">Profile Settings</h2>
+          <p class="panel-subtitle">Update your display name, contact number, or gender preference</p>
+
+          <div id="profile-alert" class="alert-banner" role="alert"></div>
+
+          <form id="profile-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="edit-full-name">Full Name</label>
+              <input id="edit-full-name" type="text" class="form-control form-control--no-icon" required />
+              <span id="err-edit-full-name" class="field-error"></span>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="edit-mobile">Mobile Number</label>
+                <input id="edit-mobile" type="tel" class="form-control form-control--no-icon" required />
+                <span id="err-edit-mobile" class="field-error"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="edit-gender">Gender</label>
+                <select id="edit-gender" class="form-control form-control--no-icon">
+                  <option value="">Prefer not to specify</option>
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                  <option value="non_binary">Non-binary</option>
+                  <option value="prefer_not_to_say">Prefer not to say</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <button id="profile-save-btn" type="submit" class="btn btn--primary" style="margin-top: 20px;">
+              <span class="spinner" aria-hidden="true"></span>
+              <span data-btn-text>Save Profile Changes</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- Change Password Card -->
+        <section class="dash-panel dash-panel--security">
+          <h2 class="panel-title">Change Password</h2>
+          <p class="panel-subtitle">Updating your password rotates your session and invalidates all older tokens.</p>
+
+          <div id="password-alert" class="alert-banner" role="alert"></div>
+
+          <form id="password-form" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="current_password">Current Password</label>
+                <div class="input-wrap">
+                  <input id="current_password" type="password" class="form-control form-control--no-icon form-control--with-toggle" placeholder="Enter current password" required />
+                  <button type="button" class="toggle-password" data-toggle-password="current_password" aria-label="Show password">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="new_password">New Password</label>
+                <div class="input-wrap">
+                  <input id="new_password" type="password" class="form-control form-control--no-icon form-control--with-toggle" placeholder="Enter new strong password" required />
+                  <button type="button" class="toggle-password" data-toggle-password="new_password" aria-label="Show password">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <div class="strength-meter" aria-live="polite">
+                  <div class="strength-bars">
+                    <div class="strength-bar" data-sbar="1"></div>
+                    <div class="strength-bar" data-sbar="2"></div>
+                    <div class="strength-bar" data-sbar="3"></div>
+                    <div class="strength-bar" data-sbar="4"></div>
+                  </div>
+                  <div class="strength-meta">
+                    <span id="dash-strength-label">8+ chars, A-Z, a-z, 0-9 &amp; symbol</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group form-group--full">
+                <label class="form-label" for="confirm_new_password">Confirm New Password</label>
+                <div class="input-wrap">
+                  <input id="confirm_new_password" type="password" class="form-control form-control--no-icon form-control--with-toggle" placeholder="Repeat new password" required />
+                  <button type="button" class="toggle-password" data-toggle-password="confirm_new_password" aria-label="Show password">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <button id="password-save-btn" type="submit" class="btn btn--secondary" style="margin-top: 20px; width: auto; min-width: 220px;">
+              <span class="spinner" aria-hidden="true"></span>
+              <span data-btn-text>Update Password</span>
+            </button>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

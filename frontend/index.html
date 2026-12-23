@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ViperAuth — Modern Secure Authentication Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="bg-orb bg-orb--1"></div>
+  <div class="bg-orb bg-orb--2"></div>
+  <div id="toast-container" class="toast-container"></div>
+
+  <div class="page-shell">
+    <header class="topbar">
+      <a href="/index.html" class="brand" data-smooth-nav>
+        <span class="brand__logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <span>ViperAuth</span>
+        <span class="brand__badge">Argon2id + JWT</span>
+      </a>
+
+      <div class="topbar__actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle color theme">
+          <span data-theme-icon>☀️</span>
+          <span data-theme-label>Light Mode</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="auth-main">
+      <section class="hero-wrap">
+        <div>
+          <span class="auth-header__pill">Zero-Trust Identity &amp; Session Security</span>
+          <h1 class="hero-title">
+            Authentication built for <span class="hero-title__accent">speed, trust, and craft.</span>
+          </h1>
+          <p class="hero-desc">
+            A full-stack FastAPI authentication platform powered by Argon2id password hashing, HttpOnly JWT cookies, CSRF protection, sliding-window rate limiting, and an interactive onboarding experience.
+          </p>
+          <div class="hero-cta">
+            <a href="/signup.html" class="btn btn--primary" data-smooth-nav>Create Account</a>
+            <a href="/login.html" class="btn btn--secondary" data-smooth-nav>Sign In</a>
+          </div>
+        </div>
+
+        <aside class="feature-card">
+          <h2 class="panel-title">Security Architecture</h2>
+          <p class="panel-subtitle">Defense-in-depth from signup to session revocation</p>
+          <ul class="feature-list">
+            <li>
+              <span class="feature-dot">1</span>
+              <span><strong>Argon2id Hashing</strong> with constant-time dummy verification to eliminate timing leaks.</span>
+            </li>
+            <li>
+              <span class="feature-dot">2</span>
+              <span><strong>HttpOnly SameSite JWT Cookies</strong> — tokens are never stored in localStorage or sessionStorage.</span>
+            </li>
+            <li>
+              <span class="feature-dot">3</span>
+              <span><strong>Double-Submit CSRF &amp; Rate Limiting</strong> protecting login, signup, and password reset endpoints.</span>
+            </li>
+            <li>
+              <span class="feature-dot">4</span>
+              <span><strong>Single-Use Reset Tokens</strong> hashed with SHA-256 and invalidated immediately after recovery.</span>
+            </li>
+          </ul>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/common.js"></script>
+</body>
+</html>
